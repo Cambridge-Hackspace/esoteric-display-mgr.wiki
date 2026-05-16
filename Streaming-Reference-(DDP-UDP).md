@@ -38,3 +38,10 @@ for similar displays in the field to save on microcontroller cycles, at the cost
 
 After the header, an arbitrary amount of data is specified as the image data itself, which optimally
 would come in the form of that which was promised in the header.
+
+**Editor's Note**
+
+For the most part, this page is included as a courtesy, but the user will rarely use it unless
+developing a microcontroller driver. It's best to reference the actual [DDP documentation](http://www.3waylabs.com/ddp/),
+or (for testing) the documentation included in the
+[README of our Esoteric Display Emulator](https://raw.githubusercontent.com/Cambridge-Hackspace/esoteric-display-emu/refs/heads/main/README.md).
