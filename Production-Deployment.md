@@ -24,7 +24,8 @@ mix phx.digest.clean --all
 
 There are a few additional steps that may be necessary if you're planning to deploy this
 to FreeBSD. Some compatibility changes have been pushed up already, but you'll still need
-to tweak a few things.
+to tweak a few things. You _can_ try to use the `freebsd` folder in the source, which
+will do some of this stuff--but I strongly recommend reviewing first.
 
 First: you'll need to make sure that `tailwindcss` is explicitly installed on your machine,
 as they are lame and don't build FreeBSD binaries themselves. Assuming you already have
