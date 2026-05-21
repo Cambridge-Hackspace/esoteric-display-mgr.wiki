@@ -8,6 +8,7 @@ web stuff. So, you need to have the following installed:
 You'll want to set this up the standard way -- which is as follows:
 ```bash
 mix setup       # set up your environment
+mix deps.get    # get your dependencies
 mix compile     # compile the project
 ```
 
