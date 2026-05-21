@@ -20,6 +20,27 @@ You can clean up these artifacts with the following:
 mix phx.digest.clean --all
 ```
 
+### FreeBSD Installation
+
+There are a few additional steps that may be necessary if you're planning to deploy this
+to FreeBSD. Some compatibility changes have been pushed up already, but you'll still need
+to tweak a few things.
+
+First: you'll need to make sure that `tailwindcss` is explicitly installed on your machine,
+as they are lame and don't build FreeBSD binaries themselves. Assuming you already have
+Node.js installed, you'll need to `npm install -g @tailwindcss/cli@<version>`, where
+`<version>` can be determined by checking the `config :tailwind` block in `config/config.exs`.
+
+Second: you may need to ensure that `{:json_polyfill, "~> 0.2"}` is explicitly listed in your
+`mix.exs` dependencies. I haven't really looked into why this is having issues, but at the
+moment including this line in the compat release breaks builds on other OSes.
+
+Third: FreeBSD does not map IPv6 port allocations to IPv4 by default, for reasons. After
+fighting Phoenix for a bit and failing to get it to bind to IPv4 directly, I've opted to
+recommend just biting the bullet and enabling those mappings in FreeBSD. You can do this
+immediately with `sysctl net.inet6.ip6.v6only=0` and you can persist it by appending
+`net.inet6.ip6.v6only=0` to `/etc/sysctl.conf`.
+
 ## Deployment
 
 CI/CD pipelines are of course recommended for this sort of thing. Once you've gone through
