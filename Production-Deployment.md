@@ -5,7 +5,7 @@ We use the following to prep a production environment for release.
 Run these in your cloned environment:
 
 ```bash
-MIX_ENV=prod mix deps.get --prod-only  # get production dependencies
+MIX_ENV=prod mix deps.get --only prod  # get production dependencies
 MIX_ENV=prod mix compile               # compile the production build
 MIX_ENV=prod mix assets.deploy         # minify assets
 MIX_ENV=prod mix release               # package the release
